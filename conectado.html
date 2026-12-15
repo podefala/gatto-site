@@ -1,0 +1,9 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gatto — conectando</title>
+<style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;background:#FFF3E6;text-align:center;padding:20px}</style>
+<div><div style="font-size:72px">🐱</div><h2 id="t">Conectando ao Gatto…</h2><p id="m">Só um instante.</p></div>
+<script>
+const q=new URLSearchParams(location.search),st=q.get('state')||'',b64=st.split('.')[1]||'';
+let host='';try{host=atob(b64.replace(/-/g,'+').replace(/_/g,'/'))}catch(e){}
+if(/^https:\/\/[\w-]+\.trycloudflare\.com$/.test(host)){location.replace(host+'/auth/youtube/callback'+location.search)}
+else{document.getElementById('t').textContent='Link inválido';document.getElementById('m').textContent='Peça um link novo para conectar o YouTube ao Gatto.'}
+</script></html>
